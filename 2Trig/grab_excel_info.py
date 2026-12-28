@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import sqlite3
 import uuid
@@ -8,8 +10,6 @@ n = 1
 def clean_header(file):
     # makes columns lowercase with no spaces. Strives to reduce columns not being recognized.
     return str(file).strip().lower().replace(' ', '_')
-
-
 def rescaled(df):
     # Adds column that keeps track of if the column is a rescaled run rather than a new crystal.
     cond1 = df['diffraction_results'].str.contains(r"^[R]?[r]?escale[a-zA-Z0-9 ]*$").fillna(False)
@@ -17,9 +17,6 @@ def rescaled(df):
     df['rescaled'] = (cond1 | cond2)
     df['rescaled'] = df['rescaled'].astype(str)
     df['rescaled'] = df['rescaled'].replace({'1': 'True', '0': 'False'})
-        
-                
-
 def load_data(out_file, run_name, excel_file_path):
     global n
     df = pd.read_excel(excel_file_path)
@@ -71,8 +68,9 @@ def load_data(out_file, run_name, excel_file_path):
                 pass  # Column already exists
         df.to_sql('data_table', conn, if_exists='append', index=False)
     conn.close()
-
-
+    
+    out_file = os.path.abspath(out_file)
+    print(f"Writing to: {out_file}")
 def run_batch(files_to_process, out_file):
     for path, name in files_to_process.items():
         try:
@@ -80,8 +78,6 @@ def run_batch(files_to_process, out_file):
             print(f"Successfully processed: {path}")
         except Exception as e:
             print(f"Error processing {path}: {e}")
-
-
 def main():
     files_to_process = {
         '2Trig/01_Cassette_SSRL88584_21Oct2020_BL9-2 (2).xlsx':1,
@@ -102,13 +98,13 @@ def main():
         '2Trig/12.1_cassette_SSRL00154_brown_11Nov2023_BL9-2 (1).xlsx': 12.1,
         '2Trig/13_cassette_SSRL00268_blue_6Dec2023_BL9-2_BL12-2 (1).xlsx': 13,
         '2Trig/13.1_cassette_SSRL00154_brown_6Dec2023_BL9-2_BL12-2 (1).xlsx': 13.1,
-        '2Trig/14_cassette_SSRL00268_blue_5Apr2024_BL12-2 (1).xlsx': 14,
-        '2Trig/14.1_cassette_SSRL00154_brown_5Apr2024_BL12-2 (1).xlsx': 14.1,
+        '2Trig/14_cassette_SSRL00268_blue_5Apr2024_BL12-2.xlsx': 14,
+        '2Trig/14.1_cassette_SSRL00154_brown_5Apr2024_BL12-2.xlsx': 14.1,
         '2Trig/15_cassette_SSRL00268_blue_11Jun2024_BL12-2 (1).xlsx': 15,
-        '2Trig/15.1_cassette_SSRL00154_brown_11Jun2024_BL12-2 (1).xlsx': 15.1,
+        '2Trig/15.1_cassette_SSRL00154_brown_11Jun2024_BL12-2.xlsx': 15.1,
         '2Trig/16_cassette_SSRL00268_Blue_6Nov2024_BL12-2 (1).xlsx': 16,
         '2Trig/16.1_cassette_SSRL00154_Brown_6Nov2024_BL12-2 (1).xlsx': 16.1,
-        '2Trig/17_cassette_SSRL00268_Blue_4April2025_BL12-2.xls (1).xlsx': 17,
+        '2Trig/17_cassette_SSRL00268_Blue_4April2025_BL12-2.xls.xlsx': 17,
         '2Trig/17.1_cassette_SSRL00154_Brown_4April2025_BL12-2.xls (1).xlsx': 17.1,
         '2Trig/18_cassette_SSRL00268_blue_19Jun2025_12-2 (2).xlsx': 18,
         '2Trig/18.1_cassette_SSRL00154_brown_19Jun2025_12-2 (1).xlsx': 18.1,
@@ -130,10 +126,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-"""Questions for Dr. Moody:
-Maxmosaicity used vs Max mosaicity estimate.
-num unique reflections vs reflections, cassette 11
-Iso completeness vs iso overall completeness, cassette 11, 12.1
-Iso redundancy vs iso overall redundancy, 13
-aniso completeness vs aniso completeness (spherical), 14
-"""

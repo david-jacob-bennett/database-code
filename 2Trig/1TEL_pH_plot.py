@@ -26,5 +26,5 @@ ax.set_title(f"pH of crystallization for 1TEL constructs "
              f"(n={df['protein_canonical'].nunique()} constructs, {len(df)} crystals)", fontsize=24)
 ax.tick_params(axis="both", which="major", labelsize=20)
 fig.tight_layout()
-fig.savefig("telsam_1TEL_pH_hist.png", dpi=200)
+fig.savefig("telsam_1TEL_pH_hist.png", dpi=300, bbox_inches="tight")
 plt.show()

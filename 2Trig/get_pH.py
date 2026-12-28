@@ -185,7 +185,7 @@ def lookup_pH(raw, pH_map):
     m = re.search(r'Average\s+pH\s+(\d+(?:\.\d+)?)', s)   # e.g. the 23.0 rows
     return m.group(1) if m else None
 def connect_to_database():
-    conn_database = sqlite3.connect('/home/benne77/data.db')
+    conn_database = sqlite3.connect('/home/benne77/database-code/crystal_info.db')
     cursor = conn_database.cursor()
 
     cursor.execute("PRAGMA table_info(data_table)")
@@ -202,7 +202,7 @@ def connect_to_database():
 
     conn_database.close()
     # if the condition in the database is equal to a condition in the map then make the pH column equal to the corresponding value in the map.
-    engine = create_engine('sqlite:////home/benne77/data.db')
+    engine = create_engine('sqlite:////home/benne77/database-code/crystal_info.db')
     df = pd.read_sql("SELECT * FROM data_table", engine)
     return df, engine
 

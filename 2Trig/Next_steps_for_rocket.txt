@@ -1,0 +1,4 @@
+I need to finish setting up rocket. 
+I need to get all of the crystal diffraction images into the database. This is in the collect files in the Z-drive. So each line should have a link to its collect.
+There is information in each cassettes xlsx that can help me get directly to the autoproc file that way I don't have to do it by hand.
+Need to talk to Dr. Moody about getting an account on the super computer so that I can run rocket on there.

@@ -15,23 +15,30 @@ def extract_concentration_vals(rows):
     for row in rows:
         row = str(row)
         row = row.strip('()').split(' ')
-        print(row)
+        
         mg_ml_re = re.compile(r'^\d*mg/ml', re.IGNORECASE)
         mg_ml_index = next(
             (i for i, val in enumerate(row) if mg_ml_re.match(val)),
             None,
         )
-        print(mg_ml_index)
+        
         if mg_ml_index is not None:
-            if row[(mg_ml_index) - 1].isalnum():
+            if row[(mg_ml_index) - 1].isdigit():
                 concentrations.append(float(row[(mg_ml_index) - 1]))
-            elif row[int(mg_ml_index)][0].isalnum():
+            elif row[int(mg_ml_index)][0].isdigit():
                 concentrations.append(float(row[(mg_ml_index)][0]))
-    print(concentrations)
+    
     return concentrations
-
+def plot_concentrations(concentrations):
+    plt.hist(concentrations, bins=10)
+    plt.xlabel('Concentration (mg/ml)')
+    plt.ylabel('Frequency')
+    plt.title('Concentration Histogram')
+    plt.show()
 def main():
-    return extract_concentration_vals(get_crystalcond_data())
+    concentrations = extract_concentration_vals(get_crystalcond_data())
+    plot_concentrations(concentrations)
+
 
 if __name__ == "__main__":
     main()
